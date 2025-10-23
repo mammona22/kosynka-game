@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Косынка</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="left">
+        <button id="newGameBtn" class="btn">Новая игра</button>
+      </div>
+      <div class="center">
+        <h1 class="title">Косынка</h1>
+      </div>
+      <div class="right">
+        <button id="surrenderBtn" class="btn ghost">Я сдаюсь</button>
+      </div>
+    </header>
+
+    <div id="motivation" class="motivation hidden"></div>
+
+    <main id="board" class="board" aria-label="Игровое поле">
+      <section class="row row-top">
+        <div id="stock" class="pile stock" aria-label="Колода" tabindex="0"></div>
+        <div id="waste" class="pile waste" aria-label="Сброс" tabindex="0"></div>
+        <div class="spacer"></div>
+        <div id="foundations" class="foundations" aria-label="Основания">
+          <div class="pile foundation" data-foundation="0" tabindex="0"></div>
+          <div class="pile foundation" data-foundation="1" tabindex="0"></div>
+          <div class="pile foundation" data-foundation="2" tabindex="0"></div>
+          <div class="pile foundation" data-foundation="3" tabindex="0"></div>
+        </div>
+      </section>
+
+      <section id="tableau" class="row row-tableau" aria-label="Табло (7 колонок)">
+        <div class="pile column" data-col="0" tabindex="0"></div>
+        <div class="pile column" data-col="1" tabindex="0"></div>
+        <div class="pile column" data-col="2" tabindex="0"></div>
+        <div class="pile column" data-col="3" tabindex="0"></div>
+        <div class="pile column" data-col="4" tabindex="0"></div>
+        <div class="pile column" data-col="5" tabindex="0"></div>
+        <div class="pile column" data-col="6" tabindex="0"></div>
+      </section>
+    </main>
+
+    <div id="startOverlay" class="overlay visible" role="dialog" aria-modal="true">
+      <div class="sheet cute">
+        <h2>Косынка для любимой</h2>
+        <p id="winsInfo" class="hint"></p>
+        <button id="startBtn" class="btn primary">Начать игру</button>
+        <p class="hint">Совет: Гланвое не нервничай и побольше отдыхай. Люблю тебя очень сильно!</p>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <div id="endOverlay" class="overlay" role="dialog" aria-modal="true">
+      <div class="sheet">
+        <h2 id="endTitle"></h2>
+        <p id="endText" class="subtitle"></p>
+        <button id="restartBtn" class="btn primary">Сыграть ещё</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
